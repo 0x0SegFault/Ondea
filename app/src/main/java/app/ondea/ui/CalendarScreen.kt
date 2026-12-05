@@ -1,5 +1,6 @@
 package app.ondea.ui
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import app.ondea.domain.isAfter
 import app.ondea.domain.isBefore
 import app.ondea.domain.minusDays
@@ -127,6 +128,7 @@ fun CalendarScreen(vm: MainViewModel, s: UiState.Ready) {
             LegendItem(palette.period.copy(alpha = 0.4f), stringResource(R.string.legend_period_predicted))
             LegendItem(palette.fertile, stringResource(R.string.legend_fertile))
             LegendItem(palette.fertile.copy(alpha = 0.45f), stringResource(R.string.legend_fertile_predicted))
+            LegendItem(palette.confirm, stringResource(R.string.legend_confirming))
             LegendItem(palette.ovulation, stringResource(R.string.legend_ovulation))
         }
         Text(stringResource(R.string.calendar_hint), style = MaterialTheme.typography.bodySmall,
@@ -152,6 +154,7 @@ fun CalendarScreen(vm: MainViewModel, s: UiState.Ready) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+                if (info.confirming) ConfirmingNote()
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.cycle_started_here), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                     Switch(checked = info.cycleStart, onCheckedChange = {
@@ -175,6 +178,18 @@ fun CalendarScreen(vm: MainViewModel, s: UiState.Ready) {
     }
 }
 
+/** Why a day after ovulation is still counted as fertile. */
+@Composable
+private fun ConfirmingNote() {
+    Column(
+        Modifier.fillMaxWidth().background(CycleColors.current.confirmSoft, RoundedCornerShape(12.dp)).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(stringResource(R.string.legend_confirming), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.confirming_text), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
 @Composable
 private fun DayCell(date: LocalDate, info: DayInfo, isToday: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val palette = CycleColors.current
@@ -182,6 +197,7 @@ private fun DayCell(date: LocalDate, info: DayInfo, isToday: Boolean, enabled: B
     val (bg, fg) = when {
         flow > 0 -> palette.period to Color.White
         info.ovulation -> palette.ovulation to Color.White
+        info.confirming -> palette.confirmSoft to MaterialTheme.colorScheme.onSurface
         info.peak && info.fertile -> palette.fertile to Color.White
         info.fertile -> palette.fertileSoft to MaterialTheme.colorScheme.onSurface
         info.ovulationPredicted -> palette.ovulationSoft to MaterialTheme.colorScheme.onSurface

@@ -8,6 +8,7 @@ All notable changes to Ondea are listed here. The format follows [Keep a Changel
 - What's new: after an update, a short message lists what changed. All versions are in Settings → About → What's new.
 
 ### Changed
+- Days after ovulation that wait for confirmation have their own colour (amber) in the calendar, the ring and the chart. Today says "Ovulation probably over" and explains why the day still counts as fertile. Tap such a day in the calendar to read why.
 - Today: after the mucus peak, a temperature rise that has started is shown ("high day 2 of 3") instead of "waiting for the rise".
 - About: Ondea is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Consult a healthcare professional for medical advice.
 

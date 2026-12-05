@@ -221,6 +221,7 @@ private fun Status(engine: CycleEngine, f: Forecast, onExplain: () -> Unit) {
         StatusTone.OVULATION -> palette.ovulation
         StatusTone.PEAK -> palette.peak
         StatusTone.FERTILE -> palette.fertile
+        StatusTone.CONFIRMING -> palette.confirm
         StatusTone.NEUTRAL -> MaterialTheme.colorScheme.primary
     }
     val headline = when (status.headline) {
@@ -230,6 +231,7 @@ private fun Status(engine: CycleEngine, f: Forecast, onExplain: () -> Unit) {
         Headline.PEAK_FERTILITY -> stringResource(R.string.peak_fertility)
         Headline.FERTILE_WINDOW -> stringResource(R.string.fertile_window)
         Headline.WAITING_FOR_SHIFT -> stringResource(R.string.waiting_for_shift)
+        Headline.CONFIRMING -> stringResource(R.string.ovulation_probably_over)
     }
     val dates = status.detailDates.map { it.dayMonth() }.toTypedArray()
     val detail = when (status.detail) {
@@ -264,6 +266,15 @@ private fun Status(engine: CycleEngine, f: Forecast, onExplain: () -> Unit) {
         Text(headline, style = MaterialTheme.typography.headlineSmall, color = accent, textAlign = TextAlign.Center)
         Text(detail, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Why a day after ovulation still counts as fertile: the end is not confirmed yet.
+        if (status.tone == StatusTone.CONFIRMING) {
+            Text(
+                stringResource(R.string.confirming_today),
+                Modifier.background(palette.confirmSoft, RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
+                style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
         // Tapping the source explains the date and lets the user change it.
         Surface(onClick = onExplain, shape = CircleShape, color = accent.copy(alpha = 0.12f)) {
             Row(

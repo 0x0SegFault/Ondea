@@ -65,6 +65,8 @@
         <item quantity="other">Fertile window in %d days</item>
     </plurals>
     <string name="waiting_for_shift">Waiting for the temperature rise</string>
+    <string name="ovulation_probably_over">Ovulation probably over</string>
+    <string name="confirming_today">The egg lives about 1 day, but the signs that prove ovulation come later. Until then, count today as fertile.</string>
     <string name="waiting_for_shift_text">Ovulation may be later than predicted this cycle. You may still be fertile until the rise is confirmed.</string>
     <string name="source_temperature">Confirmed by your temperature</string>
     <string name="source_mucus">Estimated from your cervical mucus</string>
@@ -139,6 +141,8 @@
     <string name="legend_mucus">Mucus</string>
     <string name="legend_fertile">Fertile</string>
     <string name="legend_fertile_predicted">Predicted fertile</string>
+    <string name="legend_confirming">Waiting for confirmation</string>
+    <string name="confirming_text">Ovulation is probably over. The egg lives about 1 day, but the signs that prove ovulation come later. Count this day as fertile until Ondea confirms the end of the fertile phase.</string>
     <string name="legend_ovulation">Ovulation</string>
     <string name="legend_disturbed">Disturbed</string>
 

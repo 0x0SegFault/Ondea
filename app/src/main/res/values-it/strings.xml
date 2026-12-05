@@ -46,6 +46,8 @@
     <string name="waiting_mucus">Rialzo della temperatura confermato. In attesa che il muco si asciughi, intorno al %s.</string>
     <string name="waiting_temperature_after_peak">Picco del muco intorno al %s. In attesa del rialzo della temperatura per confermare l\'ovulazione.</string>
     <string name="waiting_for_shift">In attesa del rialzo della temperatura</string>
+    <string name="ovulation_probably_over">Ovulazione probabilmente passata</string>
+    <string name="confirming_today">L\'ovulo vive circa 1 giorno, ma i segni che provano l\'ovulazione arrivano dopo. Fino ad allora, considera oggi fertile.</string>
     <string name="waiting_for_shift_text">In questo ciclo l\'ovulazione potrebbe arrivare più tardi del previsto. Potresti essere ancora fertile finché il rialzo non è confermato.</string>
     <string name="source_temperature">Confermato dalla tua temperatura</string>
     <string name="source_mucus">Stimato in base al tuo muco cervicale</string>
@@ -116,6 +118,8 @@
     <string name="legend_mucus">Muco</string>
     <string name="legend_fertile">Fertile</string>
     <string name="legend_fertile_predicted">Fertilità prevista</string>
+    <string name="legend_confirming">In attesa di conferma</string>
+    <string name="confirming_text">L\'ovulazione è probabilmente passata. L\'ovulo vive circa 1 giorno, ma i segni che provano l\'ovulazione arrivano dopo. Considera questo giorno fertile finché Ondea non conferma la fine della fase fertile.</string>
     <string name="legend_ovulation">Ovulazione</string>
     <string name="legend_disturbed">Alterata</string>
     <string name="calendar_hint">Tocca un giorno passato per aggiungerlo o modificarlo. Un punto indica una temperatura registrata, un cuore un rapporto sessuale.</string>

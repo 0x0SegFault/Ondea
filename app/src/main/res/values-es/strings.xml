@@ -46,6 +46,8 @@
     <string name="waiting_mucus">Subida de temperatura confirmada. Esperando a que el moco se seque, hacia el %s.</string>
     <string name="waiting_temperature_after_peak">Pico del moco hacia el %s. Esperando la subida de temperatura que confirme la ovulación.</string>
     <string name="waiting_for_shift">Esperando la subida de temperatura</string>
+    <string name="ovulation_probably_over">Ovulación probablemente pasada</string>
+    <string name="confirming_today">El óvulo vive cerca de 1 día, pero los signos que prueban la ovulación llegan más tarde. Hasta entonces, cuenta hoy como fértil.</string>
     <string name="waiting_for_shift_text">Puede que este ciclo la ovulación llegue más tarde de lo previsto. Puedes seguir siendo fértil hasta que se confirme la subida.</string>
     <string name="source_temperature">Confirmado por tu temperatura</string>
     <string name="source_mucus">Estimado a partir de tu moco cervical</string>
@@ -116,6 +118,8 @@
     <string name="legend_mucus">Moco</string>
     <string name="legend_fertile">Fértil</string>
     <string name="legend_fertile_predicted">Fertilidad prevista</string>
+    <string name="legend_confirming">Esperando confirmación</string>
+    <string name="confirming_text">La ovulación probablemente ya pasó. El óvulo vive cerca de 1 día, pero los signos que prueban la ovulación llegan más tarde. Cuenta este día como fértil hasta que Ondea confirme el final de la fase fértil.</string>
     <string name="legend_ovulation">Ovulación</string>
     <string name="legend_disturbed">Alterada</string>
     <string name="calendar_hint">Toca un día pasado para añadirlo o editarlo. Un punto indica una temperatura anotada y un corazón, una relación sexual.</string>

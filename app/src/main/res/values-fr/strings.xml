@@ -46,6 +46,8 @@
     <string name="waiting_mucus">Hausse de température confirmée. En attente de l\'assèchement de la glaire, vers le %s.</string>
     <string name="waiting_temperature_after_peak">Pic de glaire vers le %s. En attente de la hausse de température pour confirmer l\'ovulation.</string>
     <string name="waiting_for_shift">En attente de la hausse de température</string>
+    <string name="ovulation_probably_over">Ovulation sans doute passée</string>
+    <string name="confirming_today">L\'ovule vit environ 1 jour, mais les signes qui prouvent l\'ovulation viennent plus tard. D\'ici là, comptez aujourd\'hui comme fertile.</string>
     <string name="waiting_for_shift_text">L\'ovulation est peut-être plus tardive que prévu ce cycle-ci. Vous pouvez encore être fertile tant que la hausse n\'est pas confirmée.</string>
     <string name="source_temperature">Confirmé par votre température</string>
     <string name="source_mucus">Estimé d\'après votre glaire cervicale</string>
@@ -116,6 +118,8 @@
     <string name="legend_mucus">Glaire</string>
     <string name="legend_fertile">Fertile</string>
     <string name="legend_fertile_predicted">Fertilité prévue</string>
+    <string name="legend_confirming">En attente de confirmation</string>
+    <string name="confirming_text">L\'ovulation est sans doute passée. L\'ovule vit environ 1 jour, mais les signes qui prouvent l\'ovulation viennent plus tard. Comptez ce jour comme fertile jusqu\'à ce qu\'Ondea confirme la fin de la phase fertile.</string>
     <string name="legend_ovulation">Ovulation</string>
     <string name="legend_disturbed">Perturbée</string>
     <string name="calendar_hint">Touchez un jour passé pour l\'ajouter ou le modifier. Un point indique une température notée, un cœur un rapport sexuel.</string>

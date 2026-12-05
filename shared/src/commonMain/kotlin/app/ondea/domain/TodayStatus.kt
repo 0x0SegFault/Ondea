@@ -3,7 +3,7 @@ package app.ondea.domain
 import kotlinx.datetime.LocalDate
 
 /** Colour family of the status, mapped to each platform's palette. */
-enum class StatusTone { PERIOD, OVULATION, PEAK, FERTILE, NEUTRAL }
+enum class StatusTone { PERIOD, OVULATION, PEAK, FERTILE, CONFIRMING, NEUTRAL }
 
 /** Headline of the Today screen. [key] is the text key on every platform (Android resource name). */
 enum class Headline(val key: String, val plural: Boolean = false) {
@@ -13,6 +13,8 @@ enum class Headline(val key: String, val plural: Boolean = false) {
     FERTILE_WINDOW("fertile_window"),
     FERTILE_IN("fertile_in", plural = true),
     WAITING_FOR_SHIFT("waiting_for_shift"),
+    /** Still counted as fertile, but ovulation is probably over: waiting for the signs to confirm it. */
+    CONFIRMING("ovulation_probably_over"),
 }
 
 /** Second line of the Today screen. Arguments: [TodayStatus.detailNumber] or [TodayStatus.detailDates]. */
@@ -93,10 +95,12 @@ fun CycleEngine.todayStatus(): TodayStatus? {
             if (pregnant) status(StatusTone.OVULATION, Headline.OVULATION_CONFIRMED, 0, Detail.MAYBE_PREGNANT, f.highDays)
             else status(StatusTone.OVULATION, Headline.OVULATION_CONFIRMED, 0, Detail.OVULATED_ON, null, f.ovulation, f.nextPeriod)
         inFertile -> {
+            // Egg white mucus today means the estimate may be wrong: do not say that ovulation is over.
+            val confirming = f.mucusToday != 4 && f.window.confirmingStart?.let { f.cycleDay - 1 >= it } == true
             val peakToday = inPeak || f.mucusToday == 4
             val tone = if (peakToday) StatusTone.PEAK else StatusTone.FERTILE
             val headline = if (peakToday) Headline.PEAK_FERTILITY else Headline.FERTILE_WINDOW
-            when {
+            val s = when {
                 f.ovulationSource == OvulationSource.TEMP_RISING ->
                     status(StatusTone.PEAK, Headline.PEAK_FERTILITY, 0, Detail.TEMP_RISING, f.risingDays, f.ovulation)
                 // After a mucus peak, a rise that has started is news: say it instead of "waiting for the rise".
@@ -114,6 +118,7 @@ fun CycleEngine.todayStatus(): TodayStatus? {
                 f.ovulationSource == OvulationSource.TEMPERATURE -> status(tone, headline, 0, Detail.FERTILE_UNTIL, null, f.fertileEnd)
                 else -> status(tone, headline, 0, Detail.OVULATION_EXPECTED, null, f.ovulation)
             }
+            if (confirming) s.copy(tone = StatusTone.CONFIRMING, headline = Headline.CONFIRMING) else s
         }
         today.isBefore(f.fertileStart) ->
             status(StatusTone.NEUTRAL, Headline.FERTILE_IN, daysBetween(today, f.fertileStart), Detail.OVULATION_EXPECTED, null, f.ovulation)

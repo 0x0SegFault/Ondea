@@ -46,6 +46,8 @@
     <string name="waiting_mucus">Temperaturanstieg bestätigt. Warten, bis der Schleim abtrocknet, etwa bis zum %s.</string>
     <string name="waiting_temperature_after_peak">Schleimhöhepunkt um den %s. Warten auf den Temperaturanstieg, der den Eisprung bestätigt.</string>
     <string name="waiting_for_shift">Warten auf den Temperaturanstieg</string>
+    <string name="ovulation_probably_over">Eisprung wahrscheinlich vorbei</string>
+    <string name="confirming_today">Die Eizelle lebt etwa 1 Tag, aber die Zeichen, die den Eisprung beweisen, kommen später. Zähle heute bis dahin als fruchtbar.</string>
     <string name="waiting_for_shift_text">Der Eisprung kommt in diesem Zyklus vielleicht später als vorhergesagt. Du kannst fruchtbar sein, bis der Anstieg bestätigt ist.</string>
     <string name="source_temperature">Durch deine Temperatur bestätigt</string>
     <string name="source_mucus">Anhand deines Zervixschleims geschätzt</string>
@@ -116,6 +118,8 @@
     <string name="legend_mucus">Schleim</string>
     <string name="legend_fertile">Fruchtbar</string>
     <string name="legend_fertile_predicted">Voraussichtlich fruchtbar</string>
+    <string name="legend_confirming">Wartet auf Bestätigung</string>
+    <string name="confirming_text">Der Eisprung ist wahrscheinlich vorbei. Die Eizelle lebt etwa 1 Tag, aber die Zeichen, die den Eisprung beweisen, kommen später. Zähle diesen Tag als fruchtbar, bis Ondea das Ende der fruchtbaren Phase bestätigt.</string>
     <string name="legend_ovulation">Eisprung</string>
     <string name="legend_disturbed">Gestört</string>
     <string name="calendar_hint">Tippe auf einen vergangenen Tag, um ihn einzutragen oder zu bearbeiten. Ein Punkt zeigt eine erfasste Temperatur, ein Herz Geschlechtsverkehr.</string>
