@@ -35,6 +35,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Loop
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Policy
@@ -97,6 +98,7 @@ fun SettingsScreen(vm: MainViewModel, s: UiState.Ready, canUseLock: () -> Boolea
     var confirmWipe by rememberSaveable { mutableStateOf(false) }
     var lockUnavailable by rememberSaveable { mutableStateOf(false) }
     var showSources by rememberSaveable { mutableStateOf(false) }
+    var showChangelog by rememberSaveable { mutableStateOf(false) }
     var showIntro by rememberSaveable { mutableStateOf(false) }
     var showMyReports by rememberSaveable { mutableStateOf(false) }
     var showPermissions by rememberSaveable { mutableStateOf(false) }
@@ -232,6 +234,8 @@ fun SettingsScreen(vm: MainViewModel, s: UiState.Ready, canUseLock: () -> Boolea
                 stringResource(R.string.intro_open_hint)) { showIntro = true }
             ClickRow(Icons.Outlined.MenuBook, palette.ovulation, stringResource(R.string.sources_title),
                 stringResource(R.string.sources_hint)) { showSources = true }
+            ClickRow(Icons.Outlined.NewReleases, palette.fertile, stringResource(R.string.whats_new_row),
+                stringResource(R.string.whats_new_hint)) { showChangelog = true }
             ClickRow(Icons.Outlined.BugReport, MaterialTheme.colorScheme.primary, stringResource(R.string.feedback_bug),
                 stringResource(R.string.feedback_bug_hint)) { reportKind = Feedback.Kind.BUG }
             ClickRow(Icons.Outlined.TipsAndUpdates, MaterialTheme.colorScheme.primary, stringResource(R.string.feedback_feature),
@@ -271,6 +275,7 @@ fun SettingsScreen(vm: MainViewModel, s: UiState.Ready, canUseLock: () -> Boolea
             stringResource(R.string.erase), onConfirm = vm::wipe, onDismiss = { confirmWipe = false })
     }
     if (showSources) SourcesSheet(onDismiss = { showSources = false })
+    if (showChangelog) ChangelogSheet(onDismiss = { showChangelog = false })
     if (showIntro) IntroDialog(onDismiss = { showIntro = false })
     if (showPermissions) PermissionsSheet(onDismiss = { showPermissions = false })
     reportKind?.let { kind -> ReportSheet(kind, onSent = {}, onDismiss = { reportKind = null }) }

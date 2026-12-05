@@ -111,7 +111,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun completeOnboarding(settings: Settings, lastPeriodStart: LocalDate) = edit {
         it.copy(
-            settings = settings.copy(onboarded = true),
+            // A new user has nothing to compare with: no "What's new" on the first start.
+            settings = settings.copy(onboarded = true, lastSeenVersion = Releases.currentCode(getApplication())),
             cycles = it.cycles.ifEmpty { listOf(Cycle(lastPeriodStart.toEpochDay())) },
         )
     }

@@ -110,6 +110,17 @@ private fun MainScaffold(vm: MainViewModel, s: UiState.Ready, snackbar: Snackbar
             }
         }
     }
+
+    // Once after an update: what changed. The full list stays in Settings → About → What's new.
+    val context = LocalContext.current
+    val current = remember { Releases.currentCode(context) }
+    val unseen = remember(s.data.settings.lastSeenVersion) { Releases.unseen(s.data.settings.lastSeenVersion, current) }
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    val markSeen = { vm.updateSettings { it.copy(lastSeenVersion = current) } }
+    if (unseen.isNotEmpty()) {
+        WhatsNewDialog(unseen, onDismiss = markSeen, onShowAll = { markSeen(); showAll = true })
+    }
+    if (showAll) ChangelogSheet(onDismiss = { showAll = false })
 }
 
 @Composable

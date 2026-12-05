@@ -75,6 +75,38 @@ android {
     }
 }
 
+// "What's new" in the app uses the store changelogs (fastlane/metadata/android/<lang>/changelogs/<versionCode>.txt),
+// so each text is written and translated once.
+abstract class ChangelogAssets : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val metadata: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = output.get().asFile.resolve("changelogs")
+        out.deleteRecursively()
+        metadata.get().asFile.listFiles().orEmpty().filter { it.isDirectory }.forEach { lang ->
+            lang.resolve("changelogs").listFiles { f -> f.extension == "txt" }.orEmpty().forEach {
+                it.copyTo(out.resolve("${lang.name}/${it.name}"), overwrite = true)
+            }
+        }
+    }
+}
+
+val changelogAssets = tasks.register<ChangelogAssets>("changelogAssets") {
+    metadata.set(rootProject.layout.projectDirectory.dir("fastlane/metadata/android"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(changelogAssets, ChangelogAssets::output)
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)

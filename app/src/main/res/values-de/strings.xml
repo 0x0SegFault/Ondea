@@ -361,4 +361,10 @@
     <string name="intro_rule_time">Jeden Morgen etwa zur gleichen Zeit (auf eine Stunde genau), direkt nach dem Aufwachen: bevor du aufstehst, sprichst, isst oder trinkst.</string>
     <string name="intro_rule_sleep">Nach mindestens 3 Stunden Schlaf. Immer an derselben Stelle: Mund, Vagina oder After.</string>
     <string name="intro_rule_disturbed">Markiere einen Wert als gestört nach Krankheit, Alkohol, einer kurzen oder unruhigen Nacht, einer Reise oder einer späten Messung. Ondea ignoriert ihn dann.</string>
+    <string name="changelog_language">de-DE</string>
+    <string name="whats_new_title">Neu in %s</string>
+    <string name="whats_new_all">Alle Änderungen</string>
+    <string name="whats_new_row">Neuigkeiten</string>
+    <string name="whats_new_hint">Die Änderungen jeder Version</string>
+    <string name="whats_new_version">%1$s · %2$s</string>
 </resources>
