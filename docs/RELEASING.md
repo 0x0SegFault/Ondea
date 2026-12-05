@@ -16,6 +16,8 @@ A tag `vX.Y.Z` starts the [release workflow](../.github/workflows/release.yml). 
 
 1. In `app/build.gradle.kts`, increase `versionCode` by 1 and set `versionName`.
 2. Add `fastlane/metadata/android/<lang>/changelogs/<versionCode>.txt` for each language (500 characters max).
+   The app shows this text once after the update ("What's new") and in Settings → About → What's new. Keep it short: one change per line, 3 to 5 lines.
+   Add the version to `Releases.all` in `app/src/main/java/app/ondea/ui/WhatsNew.kt`. `ReleasesTest` fails if the list, `versionCode` and the changelog files do not agree.
 3. Add the version to [CHANGELOG.md](../CHANGELOG.md).
 4. Commit, push, then tag:
    ```sh

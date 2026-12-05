@@ -27,6 +27,8 @@ data class Settings(
     val fahrenheit: Boolean = false,
     val appLock: Boolean = false,
     val secureScreen: Boolean = true,
+    /** Version code whose "What's new" the user has seen. 0: not set yet (before 1.5.0). */
+    val lastSeenVersion: Int = 0,
 )
 
 /**

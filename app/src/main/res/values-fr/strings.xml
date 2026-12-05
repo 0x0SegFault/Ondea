@@ -366,4 +366,10 @@
     <string name="intro_rule_time">Chaque matin à peu près à la même heure (à une heure près), dès le réveil : avant de vous lever, parler, manger ou boire.</string>
     <string name="intro_rule_sleep">Après au moins 3 heures de sommeil. Toujours au même endroit : bouche, vagin ou rectum.</string>
     <string name="intro_rule_disturbed">Marquez une mesure comme perturbée après une maladie, de l\'alcool, une nuit courte ou agitée, un voyage ou une mesure tardive. Ondea l\'ignore alors.</string>
+    <string name="changelog_language">fr-FR</string>
+    <string name="whats_new_title">Nouveautés de la %s</string>
+    <string name="whats_new_all">Tous les changements</string>
+    <string name="whats_new_row">Nouveautés</string>
+    <string name="whats_new_hint">Les changements de chaque version</string>
+    <string name="whats_new_version">%1$s · %2$s</string>
 </resources>

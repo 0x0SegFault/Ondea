@@ -388,4 +388,11 @@
     <string name="intro_rule_time">Every morning at about the same time (within an hour), right after you wake up: before you get up, talk, eat or drink.</string>
     <string name="intro_rule_sleep">After at least 3 hours of sleep. Always at the same place: mouth, vagina or rectum.</string>
     <string name="intro_rule_disturbed">Mark a reading as disturbed after illness, alcohol, a short or broken night, travel or a late measurement. Ondea then ignores it.</string>
+    <!-- Folder of the store changelogs for this language (fastlane/metadata/android/<folder>). -->
+    <string name="changelog_language">en-US</string>
+    <string name="whats_new_title">What\'s new in %s</string>
+    <string name="whats_new_all">All changes</string>
+    <string name="whats_new_row">What\'s new</string>
+    <string name="whats_new_hint">Changes in each version</string>
+    <string name="whats_new_version">%1$s · %2$s</string>
 </resources>

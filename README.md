@@ -63,6 +63,7 @@ Updates install over the previous version and keep your data. Each release inclu
 - **Next period forecast**, late-period notice, and a pregnancy hint after 18 days of high temperature.
 - **Short tour** before the setup: what Ondea is, privacy, what to record, how to measure, how to read the chart. Open it again in Settings → How Ondea works.
 - Discreet daily reminder, °C or °F, 5 languages.
+- **What's new** after each update, in a few lines. All changes: Settings → About → What's new.
 - **Anonymous problem reports:** a form in your browser, no account and no email. Or use GitHub.
 
 ## How it works

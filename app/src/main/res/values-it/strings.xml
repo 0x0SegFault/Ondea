@@ -366,4 +366,10 @@
     <string name="intro_rule_time">Ogni mattina più o meno alla stessa ora (entro un\'ora), appena sveglia: prima di alzarti, parlare, mangiare o bere.</string>
     <string name="intro_rule_sleep">Dopo almeno 3 ore di sonno. Sempre nello stesso punto: bocca, vagina o retto.</string>
     <string name="intro_rule_disturbed">Segna una misura come disturbata dopo una malattia, alcol, una notte breve o agitata, un viaggio o una misura in ritardo. Ondea allora la ignora.</string>
+    <string name="changelog_language">it-IT</string>
+    <string name="whats_new_title">Novità della %s</string>
+    <string name="whats_new_all">Tutte le modifiche</string>
+    <string name="whats_new_row">Novità</string>
+    <string name="whats_new_hint">Le modifiche di ogni versione</string>
+    <string name="whats_new_version">%1$s · %2$s</string>
 </resources>
