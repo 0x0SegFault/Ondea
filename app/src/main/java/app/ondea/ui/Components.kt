@@ -191,6 +191,7 @@ fun CyclePalette.colorFor(info: DayInfo, recordedOrPast: Boolean): Color {
         flow > 0 -> period
         info.ovulation -> ovulation
         info.ovulationPredicted -> ovulation.copy(alpha = 0.55f)
+        info.confirming -> confirm
         info.peak && info.fertile -> peak
         info.fertile -> fertile
         info.periodPredicted -> period.copy(alpha = 0.4f)

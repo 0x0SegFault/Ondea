@@ -99,7 +99,14 @@ data class Window(
     /** The fertile phase is over: temperature confirmed, and mucus too when it is tracked. */
     val closed: Boolean,
     val waitingFor: Waiting?,
-)
+) {
+    /**
+     * First day that is fertile only because the end is not confirmed yet. The egg lives up to 1 day,
+     * so biology ends the fertile time the day after ovulation; the signs that prove ovulation come later
+     * (Sensiplan double check). Null when there is no such day, or the ovulation day is a calendar guess.
+     */
+    val confirmingStart: Int? get() = (ovulationIndex + 2).takeIf { !source.calendar && it <= fertileEnd }
+}
 
 data class DayInfo(
     val entry: DayEntry?,
@@ -110,6 +117,8 @@ data class DayInfo(
     val peak: Boolean,
     val ovulation: Boolean,
     val ovulationPredicted: Boolean,
+    /** Counted as fertile until the signs confirm the end; ovulation is probably over (see [Window.confirmingStart]). */
+    val confirming: Boolean = false,
 )
 
 data class ChartData(
@@ -385,6 +394,7 @@ class CycleEngine(val data: AppData, val today: LocalDate) {
         var ovulation = false
         var ovulationPredicted = false
         var periodPredicted = false
+        var confirming = false
 
         val index = cycleIndexOf(date)
         val window = index?.let { windows[it] }
@@ -397,6 +407,7 @@ class CycleEngine(val data: AppData, val today: LocalDate) {
             peak = d in window.peakStart..window.ovulationIndex
             ovulation = d == window.ovulationIndex && window.source.firm
             ovulationPredicted = d == window.ovulationIndex && !window.source.firm
+            confirming = window.confirmingStart?.let { d in it..window.fertileEnd } == true
         }
 
         if (current != null && index != null && cycles[index] == current && date.isAfter(today) &&
@@ -424,6 +435,7 @@ class CycleEngine(val data: AppData, val today: LocalDate) {
             peak = peak,
             ovulation = ovulation,
             ovulationPredicted = ovulationPredicted,
+            confirming = confirming,
         )
     }
 

@@ -7,7 +7,9 @@ import app.ondea.data.Settings
 import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class TodayStatusTest {
     private val start = LocalDate(2026, 10, 1)
@@ -57,6 +59,34 @@ class TodayStatusTest {
         assertEquals(Detail.MUCUS_MOVED, s.detail)
         assertEquals(listOf(today, start.plusDays(13)), s.detailDates)
         assertEquals(Source.MUCUS_SIGN, s.source)
+    }
+
+    @Test
+    fun daysAfterOvulationWaitForConfirmation() {
+        // First high reading on day 17: ovulation probably on day 16, rise not yet confirmed on day 18.
+        val e = engine(start.plusDays(17), temps(18, riseDay = 17))
+        val s = e.todayStatus()!!
+        assertEquals(Headline.CONFIRMING, s.headline)
+        assertEquals(StatusTone.CONFIRMING, s.tone)
+        assertEquals(Detail.TEMP_RISING, s.detail)
+        val w = e.forecast!!.window
+        val ov = start.plusDays(w.ovulationIndex.toLong())
+        // The egg lives up to 1 day: ovulation day and the day after stay plain fertile.
+        assertFalse(e.dayInfo(ov).confirming)
+        assertFalse(e.dayInfo(ov.plusDays(1)).confirming)
+        val waiting = e.dayInfo(ov.plusDays(2))
+        assertTrue(waiting.confirming)
+        assertTrue(waiting.fertile) // still counted as fertile
+        assertEquals("confirming", app.ondea.bridge.OndeaCore.dayKind(waiting))
+    }
+
+    @Test
+    fun calendarGuessHasNoConfirmingDays() {
+        val e = engine(start.plusDays(15))
+        val w = e.forecast!!.window
+        assertTrue(w.source.calendar)
+        assertNull(w.confirmingStart)
+        assertFalse(e.dayInfo(start.plusDays(w.fertileEnd.toLong())).confirming)
     }
 
     @Test

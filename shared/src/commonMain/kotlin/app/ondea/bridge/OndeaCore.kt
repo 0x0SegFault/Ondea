@@ -133,6 +133,7 @@ class OndeaCore(json: String?) {
                 flow > 0 -> "period"
                 info.ovulation -> "ovulation"
                 info.ovulationPredicted -> "ovulationPredicted"
+                info.confirming -> "confirming"
                 info.peak && info.fertile -> "peak"
                 info.fertile -> "fertile"
                 info.periodPredicted -> "periodPredicted"
@@ -149,7 +150,7 @@ data class TodayView(
     val tracking: Boolean,
     val cycleDay: Int,
     val cycleLength: Int,
-    /** PERIOD, OVULATION, PEAK, FERTILE or NEUTRAL. */
+    /** PERIOD, OVULATION, PEAK, FERTILE, CONFIRMING or NEUTRAL. */
     val tone: String,
     val headlineKey: String,
     val headlinePlural: Boolean,

@@ -114,6 +114,7 @@ fun ChartScreen(s: UiState.Ready) {
                 LegendItem(palette.period, stringResource(R.string.legend_period))
                 LegendItem(palette.mucus, stringResource(R.string.legend_mucus))
                 LegendItem(palette.fertile, stringResource(R.string.legend_fertile))
+                if (chart.window?.confirmingStart != null) LegendItem(palette.confirm, stringResource(R.string.legend_confirming))
                 LegendItem(palette.ovulation, stringResource(R.string.legend_ovulation))
                 LegendItem(palette.disturbed, stringResource(R.string.legend_disturbed), ring = true)
                 if (chart.window != null) LegendItem(MaterialTheme.colorScheme.outline, stringResource(R.string.legend_typical))
@@ -296,6 +297,14 @@ private fun TemperatureChart(chart: ChartData, fahrenheit: Boolean) {
                         size = Size((window.ovulationIndex - window.peakStart + 1) * dw, plotH),
                         cornerRadius = radius,
                     )
+                    window.confirmingStart?.let { c ->
+                        drawRoundRect(
+                            palette.confirmSoft.copy(alpha = alpha),
+                            topLeft = Offset(c * dw, plotTop),
+                            size = Size((window.fertileEnd - c + 1) * dw, plotH),
+                            cornerRadius = radius,
+                        )
+                    }
                 }
 
                 drawPhases(phases, dw, 2.dp.toPx(), PHASE_H.toPx(), measurer, phaseStyle)

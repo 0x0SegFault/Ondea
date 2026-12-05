@@ -6,6 +6,8 @@ enum Palette {
     static let period = Color(red: 0.88, green: 0.29, blue: 0.40)
     static let fertile = Color(red: 0.25, green: 0.71, blue: 0.64)
     static let peak = Color(red: 0.08, green: 0.53, blue: 0.48)
+    /// Fertile only until the signs confirm the end: ovulation is probably over.
+    static let confirm = Color(red: 0.72, green: 0.47, blue: 0.06)
     static let ovulation = Color(red: 0.54, green: 0.36, blue: 0.82)
     static let neutral = Color(red: 0.95, green: 0.89, blue: 0.90)
 
@@ -15,6 +17,7 @@ enum Palette {
         case "OVULATION": return ovulation
         case "PEAK": return peak
         case "FERTILE": return fertile
+        case "CONFIRMING": return confirm
         default: return rose
         }
     }
@@ -25,6 +28,7 @@ enum Palette {
         case "period": return period
         case "ovulation": return ovulation
         case "ovulationPredicted": return ovulation.opacity(0.55)
+        case "confirming": return confirm
         case "peak": return peak
         case "fertile": return fertile
         case "periodPredicted": return period.opacity(0.4)

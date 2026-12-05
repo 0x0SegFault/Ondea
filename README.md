@@ -57,6 +57,7 @@ Updates install over the previous version and keep your data. Each release inclu
 - **Learns day by day:** fertile mucus or a first high temperature moves the estimate of the current cycle.
 - **"Do your signs agree?":** compares the ovulation day shown by your temperature and by your mucus. If they are far apart, Ondea asks you to check for disturbed readings.
 - **Ovulation confirmed** by the temperature rise (3-over-6 rule) and the cervical mucus peak.
+- **Waiting for confirmation:** the days after ovulation that still count as fertile, until the signs confirm the end, are amber. Ondea says why.
 - **One ovulation day for the forecast.** Only you change it. After a cycle, Ondea shows what your signs point to and suggests that day.
 - **Chance of conception per day** (Wilcox et al., *NEJM* 1995).
 - **Cycle ring, temperature chart and calendar.** The chart shows the phases, your usual low and high levels and the typical curve. Tap a past day to add or correct it.
@@ -79,6 +80,8 @@ Updates install over the previous version and keep your data. Each release inclu
 | No sign yet | After the forecast day | While you keep recording, the estimate moves later, one day at a time (10 days at most). |
 
 **After the cycle,** Ondea learns your ovulation day, your usual temperature levels and your usual gap between mucus peak and ovulation. When what it learnt differs from your forecast day by 2 days or more, it suggests the new day. You choose.
+
+**After ovulation,** the egg lives about 1 day, but the signs that prove ovulation come 1 to 3 days later. Until they do, Ondea still counts the days as fertile and shows them in amber: "waiting for confirmation".
 
 The temperature rise cannot announce ovulation: when it is confirmed, the fertile days of that cycle have passed. To time intercourse in the current cycle, use mucus and ovulation tests.
 

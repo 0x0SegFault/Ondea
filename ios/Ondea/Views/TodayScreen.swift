@@ -77,6 +77,13 @@ struct TodayScreen: View {
         return VStack(spacing: 6) {
             Text(headline).font(.title2.bold()).foregroundStyle(accent).multilineTextAlignment(.center)
             Text(detail).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            // Why a day after ovulation still counts as fertile: the end is not confirmed yet.
+            if today.tone == "CONFIRMING" {
+                Text(L10n.t("confirming_today"))
+                    .font(.footnote).multilineTextAlignment(.center)
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .background(Palette.confirm.opacity(0.15), in: RoundedRectangle(cornerRadius: 12))
+            }
             Text(L10n.t(today.sourceKey))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(accent)
