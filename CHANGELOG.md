@@ -4,6 +4,8 @@ All notable changes to Ondea are listed here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
+## [1.5.0] – 2026-12-05
+
 ### Added
 - What's new: after an update, a short message lists what changed. All versions are in Settings → About → What's new.
 

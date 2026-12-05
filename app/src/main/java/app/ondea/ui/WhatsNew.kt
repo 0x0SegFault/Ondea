@@ -43,6 +43,7 @@ object Releases {
         Release(3, "1.2.0", "2026-11-21"),
         Release(4, "1.3.0", "2026-11-27"),
         Release(5, "1.4.0", "2026-11-27"),
+        Release(6, "1.5.0", "2026-12-05"),
     )
 
     fun currentCode(context: Context): Int =
